@@ -1,4 +1,4 @@
-package com.plcoding.habittracker.ui.theme
+package com.plcoding.habittracker.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,4 +1,4 @@
-package com.plcoding.habittracker.ui.theme
+package com.plcoding.habittracker.core.designsystem.theme
 
 import android.app.Activity
 import android.os.Build
@@ -52,7 +52,7 @@ fun HabitTrackerTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = HabitTrackerTypography,
         content = content
     )
 }
