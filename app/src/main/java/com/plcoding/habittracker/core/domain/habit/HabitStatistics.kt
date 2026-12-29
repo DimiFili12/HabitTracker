@@ -10,6 +10,10 @@ data class HabitProgress(
 ) {
     val ratio: Float
         get() = if (scheduled == 0) 0f else completed.toFloat() / scheduled
+
+    /** Rounded down, so that 100 always means that nothing was missed. */
+    val percent: Int
+        get() = if (scheduled == 0) 0 else completed * 100 / scheduled
 }
 
 fun Habit.isScheduledOn(date: LocalDate): Boolean {
