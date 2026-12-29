@@ -91,7 +91,12 @@ internal val HabitTrackerTypography = Typography(
         lineHeight = 20.sp,
         letterSpacing = 0.sp
     ),
-    labelMedium = Baseline.labelMedium.inter(),
+    // Date, progress label
+    labelMedium = Baseline.labelMedium.inter(FontWeight.Medium).copy(
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.sp
+    ),
     // Caption
     labelSmall = Baseline.labelSmall.inter(FontWeight.Medium).copy(
         fontSize = 11.sp,
@@ -99,3 +104,17 @@ internal val HabitTrackerTypography = Typography(
         letterSpacing = 1.sp
     )
 )
+
+// Text styles without a Material 3 role.
+
+/** Supporting text such as streak info and field errors. */
+val Typography.labelDetail: TextStyle
+    get() = labelMedium.copy(fontSize = 11.sp, lineHeight = 16.sp)
+
+/** Labels of stat numbers. */
+val Typography.labelStat: TextStyle
+    get() = labelMedium.copy(fontSize = 10.sp, lineHeight = 14.sp)
+
+/** Chart axes and legends. */
+val Typography.labelChart: TextStyle
+    get() = labelMedium.copy(fontSize = 9.sp, lineHeight = 12.sp, fontWeight = FontWeight.Normal)
