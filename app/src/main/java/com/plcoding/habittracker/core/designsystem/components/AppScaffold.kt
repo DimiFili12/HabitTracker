@@ -1,8 +1,13 @@
 package com.plcoding.habittracker.core.designsystem.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -23,8 +28,14 @@ fun AppScaffold(
     content: @Composable (PaddingValues) -> Unit
 ) {
     Scaffold(
-        modifier = modifier,
-        topBar = topBar,
+        // Shrinks the whole screen, so that focused text fields scroll above the keyboard.
+        modifier = modifier.imePadding(),
+        topBar = {
+            // Opaque, because content scrolls behind it.
+            Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+                topBar()
+            }
+        },
         snackbarHost = {
             if (snackbarHostState != null) {
                 SnackbarHost(hostState = snackbarHostState) { data ->
@@ -40,7 +51,7 @@ fun AppScaffold(
         floatingActionButton = floatingActionButton,
         containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
-        contentWindowInsets = WindowInsets.safeDrawing,
+        contentWindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout),
         content = content
     )
 }

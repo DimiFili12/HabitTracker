@@ -7,6 +7,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconToggleButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,6 +32,7 @@ fun AppCheckbox(
         checked = checked,
         onCheckedChange = onCheckedChange,
         modifier = modifier
+            .minimumInteractiveComponentSize()
             .size(30.dp)
             .semantics { this.contentDescription = contentDescription },
         shape = CircleShape,

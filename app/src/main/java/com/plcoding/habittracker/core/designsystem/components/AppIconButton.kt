@@ -6,6 +6,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,7 +30,9 @@ fun AppIconButton(
 ) {
     FilledTonalIconButton(
         onClick = onClick,
-        modifier = modifier.size(containerSize),
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .size(containerSize),
         shape = RoundedCornerShape(12.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(
             containerColor = MaterialTheme.colorScheme.surface,
