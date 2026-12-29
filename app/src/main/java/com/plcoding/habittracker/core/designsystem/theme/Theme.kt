@@ -1,58 +1,106 @@
 package com.plcoding.habittracker.core.designsystem.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 @Composable
-fun HabitTrackerTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun HabitTrackerTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = HabitTrackerColorScheme,
         typography = HabitTrackerTypography,
         content = content
     )
+}
+
+@Preview(name = "Colors")
+@Composable
+private fun ColorsPreview() {
+    HabitTrackerTheme {
+        val colors = MaterialTheme.colorScheme
+        val swatches = listOf(
+            "background" to colors.background,
+            "surface" to colors.surface,
+            "surfaceVariant" to colors.surfaceVariant,
+            "surfaceBright" to colors.surfaceBright,
+            "primary" to colors.primary,
+            "primaryLight" to colors.primaryLight,
+            "primaryContainer" to colors.primaryContainer,
+            "secondary" to colors.secondary,
+            "tertiary" to colors.tertiary,
+            "success" to colors.success,
+            "streak" to colors.streak,
+            "error" to colors.error,
+            "onSurface" to colors.onSurface,
+            "onSurfaceVariant" to colors.onSurfaceVariant,
+            "textTertiary" to colors.textTertiary,
+            "outline" to colors.outline
+        )
+        Column(
+            modifier = Modifier
+                .background(colors.background)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            swatches.forEach { (name, color) ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .background(color)
+                    ) {}
+                    Text(
+                        text = name,
+                        color = colors.onBackground,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview(name = "Typography")
+@Composable
+private fun TypographyPreview() {
+    HabitTrackerTheme {
+        val typography = MaterialTheme.typography
+        val styles = listOf(
+            "Display / Stat 87%" to typography.headlineMedium,
+            "Heading" to typography.titleLarge,
+            "Title" to typography.titleMedium,
+            "Habit name" to typography.titleSmall,
+            "Body" to typography.bodyMedium,
+            "Empty-state subtitle" to typography.bodySmall,
+            "Button" to typography.labelLarge,
+            "CAPTION" to typography.labelSmall
+        )
+        Column(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.background)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            styles.forEach { (name, style) ->
+                Text(
+                    text = name,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = style
+                )
+            }
+        }
+    }
 }
